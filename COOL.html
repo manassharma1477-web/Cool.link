@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Cool Things</title>
+<style>
+body{
+    background:black;
+    color:white;
+    text-align:center;
+    font-family:Arial;
+    padding-top:100px;
+}
+h1{
+    font-size:50px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🔥 Common on it – Cool Things Here! 🎆</h1>
+
+<audio autoplay loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<canvas id="fireworks"></canvas>
+
+<script>
+// simple fireworks
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+setInterval(()=>{
+    let x = Math.random()*canvas.width;
+    let y = Math.random()*canvas.height/2;
+
+    for(let i=0;i<20;i++){
+        ctx.beginPath();
+        ctx.arc(x+(Math.random()*100-50),y+(Math.random()*100-50),3,0,2*Math.PI);
+        ctx.fillStyle = `hsl(${Math.random()*360},100%,50%)`;
+        ctx.fill();
+    }
+},300);
+</script>
+
+</body>
+</html>
